@@ -456,7 +456,7 @@ h1,h2,h3,h4,p,li,figcaption,td,th{word-break:normal;overflow-wrap:break-word}
 </section><script>
 const views={home:document.getElementById('view-home'),iren:document.getElementById('view-iren'),sndk:document.getElementById('view-sndk')};
 const splash=document.getElementById('splash');
-function show(name){const target=name==='checklist'?'home':name;splash.style.display=target==='splash'?'flex':'none';for(const k in views)views[k].hidden=k!==target;history.replaceState(null,'','#'+name);if(name==='checklist'){requestAnimationFrame(()=>document.getElementById('checklist').scrollIntoView({behavior:'smooth',block:'start'}))}else window.scrollTo(0,0)}
+function show(name){const target=name==='checklist'?'home':name;splash.style.display=target==='splash'?'flex':'none';for(const k in views)views[k].hidden=k!==target;history.replaceState(null,'','#'+name);setTimeout(()=>window.gcCount&&gcCount(),50);if(name==='checklist'){requestAnimationFrame(()=>document.getElementById('checklist').scrollIntoView({behavior:'smooth',block:'start'}))}else window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(a){e.preventDefault();show(a.dataset.nav)}
  if(e.target.id==='nothanks')show('home')});
 const valid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
@@ -469,4 +469,8 @@ let tries=0;const iv=setInterval(()=>{const i=document.querySelector('#kitbox .f
  if(i&&b){b.querySelector('span')&&(b.querySelector('span').textContent='Subscribe');wire(i,b);clearInterval(iv)}
  else if(++tries>40){clearInterval(iv);fb.style.display='flex'}},250);
 const start=(location.hash||'').slice(1);if(views[start]||start==='checklist')show(start);
-</script></body></html>
+let lastCount='';function gcCount(){const p='/'+((location.hash||'#splash').slice(1)||'splash');if(p===lastCount)return;lastCount=p;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:'TFI '+p.slice(1)})}
+window.addEventListener('hashchange',gcCount);setTimeout(gcCount,800);
+</script>
+<script data-goatcounter="https://thefundinvestor.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
+</body></html>
